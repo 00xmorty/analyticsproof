@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AutoSubmit</key>
+	<true/>
+	<key>AutoSubmitVersion</key>
+	<integer>18</integer>
+	<key>Canary</key>
+	<true/>
+	<key>LastFullSubmissionCalled</key>
+	<date>2026-12-14T13:14:58Z</date>
+	<key>LastFullSubmissionSuccess</key>
+	<date>2026-12-14T13:14:59Z</date>
+	<key>ThirdPartyDataSubmit</key>
+	<true/>
+</dict>
+</plist>

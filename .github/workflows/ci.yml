@@ -1,0 +1,47 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        python: ["3.9", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Syntax check
+        run: python -m py_compile analyticsproof.py
+      - name: Fixture tests
+        run: python -m unittest discover -s tests -v
+      - name: Live read-only run (macOS only)
+        if: runner.os == 'macOS'
+        run: |
+          set +e
+          python analyticsproof.py --json > /dev/null
+          code=$?
+          echo "exit=$code"
+          case "$code" in
+            0|2|3) echo "acceptable read-only outcome" ;;
+            *) exit 1 ;;
+          esac
+      - name: Never claims a clean result off macOS
+        if: runner.os != 'macOS'
+        run: |
+          python analyticsproof.py --json > report.json || true
+          python - <<'PY'
+          import json
+          report = json.load(open("report.json"))
+          assert report["verdict"] == "UNKNOWN_SETTING", report["verdict"]
+          assert report["source_error"], "missing source_error on a non-macOS host"
+          print("ok: non-macOS host reports UNKNOWN_SETTING, not a clean bill of health")
+          PY
