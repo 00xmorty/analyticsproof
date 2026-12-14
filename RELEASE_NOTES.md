@@ -36,10 +36,10 @@ cd analyticsproof && ./analyticsproof.py --json
 ## Verification at release time
 
 - `python3 -m unittest discover -s tests -v` → 17/17 passing on macOS 26.6.2,
-  Python 3.9.6
+  Python 3.9.6 and 3.13
 - live read-only run on the author's Mac → exit `2` with `CONTRADICTION_RECENT`
   (submission recorded 2026-12-14T13:14:59Z while `AutoSubmit=false`)
-- CI: GitHub Actions, macOS + Ubuntu, Python 3.9 and 3.11
+- CI: GitHub Actions, macOS 3.13 + Ubuntu 3.13 and 3.9
 
 ## Limits
 

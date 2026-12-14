@@ -175,8 +175,13 @@ class PrivacyAndOutputTests(unittest.TestCase):
         self.assertEqual(code, qp.EXIT_CONTRADICTION)
         self.assertNotIn(".ips", out)
         self.assertNotIn(os.path.expanduser("~"), out)
-        self.assertIn("filenames withheld", out)
         self.assertIn("CONTRADICTION_RECENT", out)
+        # The crash-report block must be either honestly measured (and then
+        # filename-free) or honestly declared absent. Never silently clean.
+        self.assertTrue(
+            "filenames withheld" in out or "CRASHES   NOT_MEASURED" in out,
+            out,
+        )
 
     def test_json_carries_the_honesty_fields(self):
         _, out, _ = run("--input", fixture("settings-off-recent.plist"), "--now", NOW, "--json")
