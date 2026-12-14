@@ -39,7 +39,7 @@ cd analyticsproof && ./analyticsproof.py --json
   Python 3.9.6 and 3.13
 - live read-only run on the author's Mac → exit `2` with `CONTRADICTION_RECENT`
   (submission recorded 2026-12-14T13:14:59Z while `AutoSubmit=false`)
-- CI: GitHub Actions, macOS 3.13 + Ubuntu 3.13 and 3.9
+- CI: GitHub Actions, macOS 3.13 + Ubuntu 3.13 and 3.11 (3.9.6 floor verified locally)
 
 ## Limits
 

@@ -169,7 +169,8 @@ python3 -m unittest discover -s tests -v   # 17 fixture-based tests
 
 Fixtures are synthetic plists under `tests/fixtures/` (settings off + recent
 record, stale record, no record, settings on, third-party-only, corrupt). CI runs
-the suite on macOS and Linux plus a live read-only run on macOS.
+the suite on macOS 3.13 and Ubuntu 3.13/3.11 plus a live read-only run on macOS,
+and asserts that non-macOS hosts report `UNKNOWN_SETTING` instead of a clean result.
 
 ## License
 
